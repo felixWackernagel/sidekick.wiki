@@ -1,5 +1,6 @@
 > "Add a ContentProvider to your app without all the boilerplate code. Write less and transparent code."
-### 0. Setup all constants
+
+### 1. Define important constants
 ```java
 public class ProjectConstants {
     public static final String AUTHORITY = "your.app.package";
@@ -8,7 +9,7 @@ public class ProjectConstants {
 }
 ```
 
-### 1. Create your first database table
+### 2. Create the first database table
 ```java
 public class CategoryContract extends TableContract {
     public static final String TABLE = "categories";
@@ -42,8 +43,9 @@ public class CategoryContract extends TableContract {
     }
 }
 ```
+> **Convention:** Centralise table, columns and uri as constants in this class.
 
-### 2. Create your ContentProvider
+### 3. Create your ContentProvider
 ```java
 public class MyAppContentProvider extends ContractContentProvider
 {
@@ -72,7 +74,7 @@ public class MyAppContentProvider extends ContractContentProvider
 }
 ```
 
-### 3. Make your ContentProvider accessable
+### 4. Make your ContentProvider accessable to your app
 ```xml
 <?xml version="1.0" encoding="utf-8"?>
 <manifest ...>
@@ -87,7 +89,7 @@ public class MyAppContentProvider extends ContractContentProvider
 </manifest>
 ```
 
-### 4. Fetch all data with a Loader
+### 5. Use a loader to fetch your data
 ```java
 @Override
 public Loader<Cursor> onCreateLoader(int id, Bundle args) {
@@ -95,7 +97,7 @@ public Loader<Cursor> onCreateLoader(int id, Bundle args) {
 }
 ```
 
-### 5. User your loaded data
+### 6. Do something with the result
 ```java
 @Override
 public void onLoadFinished(Loader<Cursor> loader, Cursor data ) {
@@ -104,8 +106,6 @@ public void onLoadFinished(Loader<Cursor> loader, Cursor data ) {
             text.setText( "Empty categories table." );
         } else {
             do {
-                // the cursor columns are defined by our projection
-                // so skip index loading and use them like defined before
                 long id = data.getLong( 0 );
                 String name = data.getString( 1 );
             } while( data.moveToNext() );
@@ -113,3 +113,4 @@ public void onLoadFinished(Loader<Cursor> loader, Cursor data ) {
     }
 }
 ```
+> **Note:** The Cursor columns are defined by the previous used projection. Skip index searching because we know the order already.
