@@ -1,3 +1,3 @@
-# ContentProviderFramework
+# ContentProviderProcessor
 
-> Add a ContentProvider to your app without much code and transparent.
+> Add a ContentProvider to your app without all the boilerplate code. Write less and transparent code.
