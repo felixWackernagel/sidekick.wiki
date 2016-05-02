@@ -1,3 +1,3 @@
 Welcome to the sidekick wiki!
 
-* ContentProviderFramework
+* [ContentProviderProcessor|ContentProviderProcessor]
