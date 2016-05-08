@@ -49,27 +49,10 @@ public class CategoryContract extends TableContract {
 ```java
 public class MyAppContentProvider extends ContractContentProvider
 {
-    private List<SQLiteTable> tables;
-
     public MyAppContentProvider ()
     {
-        super(ProjectConstants.AUTHORITY);
+        super(ProjectConstants.AUTHORITY, ProjectConstants.DATABASE_NAME, ProjectConstants.DATABASE_VERSION);
         addContract(new CategoryContract());
-    }
-
-    @NonNull
-    @Override
-    public SQLiteOpenHelper onCreateSQLiteOpenHelper()
-    {
-        final List<SQLiteTable> tables = new ArrayList<>();
-        tables.add( new CategoryContract() );
-
-        return new SQLiteTableOpenHelper(
-                getContext(),
-                ProjectConstants.DATABASE_NAME,
-                null,
-                ProjectConstants.DATABASE_VERSION,
-                tables );
     }
 }
 ```
