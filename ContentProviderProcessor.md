@@ -139,3 +139,56 @@ public class ItemContract extends TableContract {
     }
 }
 ```
+### 2. Create a join of the both existing contracts
+```java
+public class CategoryItemJoin implements JoinContract
+{
+    public static final Uri CONTENT_URI = Uri.parse("content://" + ProjectConstants.AUTHORITY + "/" + 
+        CategoryContract.TABLE + "/" + ItemContract.TABLE );
+
+    public static String[] JOIN_PROJECTION = new String[] {
+        CategoryContract.TABLE + "." + CategoryContract.COLUMN_ID,
+        CategoryContract.TABLE + "." + CategoryContract.COLUMN_NAME,
+
+        ItemContract.TABLE + "." + ItemContract.COLUMN_ID,
+        ItemContract.TABLE + "." + ItemContract.COLUMN_NAME,
+        ItemContract.TABLE + "." + ItemContract.COLUMN_CATEGORY_ID
+    };
+
+    public String[] getTables()
+    {
+        return new String[] { CategoryContract.TABLE, ItemContract.TABLE };
+    }
+
+    public String getJoinStatement()
+    {
+        return CategoryContract.TABLE + " INNER JOIN " + ItemContract.TABLE + " ON " + CategoryContract.TABLE + "." + 
+            CategoryContract.COLUMN_ID + "=" + " ItemContract.TABLE + "." + ItemContract.COLUMN_CATEGORY_ID;
+    }
+}
+```
+### 3. Add the new contracts to your provider
+```java
+public class MyAppContentProvider extends ContractContentProvider
+{
+    public MyAppContentProvider ()
+    {
+        ...
+        addContract(new ItemContract());
+        addContract(new CategoryItemJoin());
+    }
+}
+```
+### 4. Use a loader to fetch your data
+```java
+@Override
+public Loader<Cursor> onCreateLoader(int id, Bundle args) {
+    return new CursorLoader( 
+        context, 
+        ContentUris.withAppendedId( CategoryItemJoin.CONTENT_URI, itemId), 
+        CategoryItemJoin.PROJECTION, 
+        null, 
+        null, 
+        null );
+}
+```
