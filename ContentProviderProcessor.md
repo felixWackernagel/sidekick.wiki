@@ -162,8 +162,10 @@ public class CategoryItemJoin implements JoinContract
 
     public String getJoinStatement()
     {
-        return CategoryContract.TABLE + " INNER JOIN " + ItemContract.TABLE + " ON " + CategoryContract.TABLE + "." + 
-            CategoryContract.COLUMN_ID + "=" + " ItemContract.TABLE + "." + ItemContract.COLUMN_CATEGORY_ID;
+        return String.format("%1$s JOIN %2$s ON (%1$s._id = %2$s.%3$s)",
+                CategoryContract.TABLE,
+                ItemContract.TABLE,
+                ItemContract.COLUMN_CATEGORY_ID);
     }
 }
 ```
