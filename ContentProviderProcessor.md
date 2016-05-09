@@ -1,5 +1,7 @@
 > "Add a ContentProvider to your app without all the boilerplate code. Write less and transparent code."
 
+## Basic Setup
+
 ### 1. Define important constants
 ```java
 public class ProjectConstants {
@@ -97,3 +99,43 @@ public void onLoadFinished(Loader<Cursor> loader, Cursor data ) {
 }
 ```
 > **Note:** The Cursor columns are defined by the previous used projection. Skip index searching because we know the order already.
+
+## Joins
+
+### 1. Create a second database table
+```java
+public class ItemContract extends TableContract {
+    public static final String TABLE = "items";
+
+    public static final String COLUMN_NAME = "name";
+    public static final String COLUMN_CATEGORY_ID = "category";
+
+    public static final String[] PROJECTION = new String[] {
+        COLUMN_ID,
+        COLUMN_NAME,
+        COLUMN_CATEGORY_ID
+    };
+
+    public static final Uri CONTENT_URI = Uri.parse("content://" + ProjectConstants.AUTHORITY + "/" + TABLE);
+
+    @Override
+    public void onCreate(SQLiteDatabase db) {
+        db.execSQL(
+                "create table if not exists " + TABLE + "("
+                + COLUMN_ID + " integer primary key autoincrement, "
+                + COLUMN_NAME + " text,"
+                + COLUMN_CATEGORY_ID + " integer default 0"
+                + ");"
+        );
+    }
+
+    @Override
+    public void onUpgrade(SQLiteDatabase db, int oldVersion, int newVersion) {
+    }
+
+    @Override
+    public String getTable() {
+        return TABLE;
+    }
+}
+```
