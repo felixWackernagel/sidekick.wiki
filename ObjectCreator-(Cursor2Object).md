@@ -68,6 +68,18 @@ public Loader<ObjectCursor<CategoryModel>> onCreateLoader( int loaderId, Bundle 
         null, 
     );
 }
+
+@Override
+public void onLoadFinished(Loader<ObjectCursor<CategoryModel>> loader, ObjectCursor<CategoryModel> data) {
+    if( data != null ) {
+        // get CategoryModel of current Cursor position
+        final CategoryModel currentModel = data.getObject();
+        // or get a List of all CategoryModel's
+        final ArrayList<CategoryModel> allList = data.getObjectList();
+        // or alternative the memory efficient SparseArray
+        final SparseArrayCompat<CategoryModel> allSparseArray = data.getObjects();
+    }
+}
 ```
 
 If you already has a Cursor and want this as an object list then use again the factory.
