@@ -1,3 +1,9 @@
+## Note
+* The MediaUtils create a sub directory inside your external public pictures directory named like your MediaConfig applicationName.
+* The image result is copied and stored inside your external public pictures directory
+* Each added or removed media uses and notifies the MediaStore ContentProvider
+* The default MediaConfig creates JPG images in a quality of 76% from the original ones.
+
 ### 1. Create a constant media config
 ```java
 private static MediaConfig config = new MediaConfig( "MyApp" );
@@ -7,9 +13,11 @@ private static MediaConfig config = new MediaConfig( "MyApp" );
 button.setOnClickListener(new View.OnClickListener() {
     @Override
     public void onClick(View v) {
-        MediaUtils.startCameraForResult( activityOrFragment, config );
-        // or
-        MediaUtils.startImagePickerForResult( activityOrFragment );
+        if( MediaUtils.isExternalStorageAccessible() && MediaUtils.isCameraAvailable( context ) ) {
+            MediaUtils.startCameraForResult( activityOrFragment, config );
+            // or
+            MediaUtils.startImagePickerForResult( activityOrFragment );
+        }
     }
 });
 ```
