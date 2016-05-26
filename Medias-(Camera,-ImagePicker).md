@@ -65,3 +65,8 @@ protected void onCreate(Bundle savedInstanceState) {
     }
 }
 ```
+
+Use the MediaUtils to delete your medias. This method remove the file from the system and updates the MediaStore ContentProvider.
+```java
+boolean deleted = MediaUtils.deleteMediaFromPath( context, lastMediaResult.getMediaPath() );
+```
