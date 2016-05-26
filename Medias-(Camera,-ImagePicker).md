@@ -1,5 +1,3 @@
-## Camera
-
 ### 1. Create a constant media config
 ```java
 private static MediaConfig config = new MediaConfig( "MyApp" );
@@ -9,7 +7,9 @@ private static MediaConfig config = new MediaConfig( "MyApp" );
 button.setOnClickListener(new View.OnClickListener() {
     @Override
     public void onClick(View v) {
-        MediaUtils.startCameraForResult( v.getContext(), config );
+        MediaUtils.startCameraForResult( activityOrFragment, config );
+        // or
+        MediaUtils.startImagePickerForResult( activityOrFragment );
     }
 });
 ```
@@ -25,10 +25,11 @@ protected void onActivityResult(int requestCode, int resultCode, Intent data) {
             // user canceled requested operation
             ...
         } else if( result.isFailed() ) {
-            // internal occurred an error
+            // result processing failed
             ...
         } else {
             String filePath = result.getMediaPath();
+            // i.e. Glide.with( context ).load( new File( filePath ) ).into( imageView );
         }
     }
 }
