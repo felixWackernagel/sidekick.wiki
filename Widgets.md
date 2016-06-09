@@ -1,3 +1,11 @@
+## ForegroundRelativeLayout
+Draw a drawable above the layout as foreground.
+
+#### Attributes
+* android:foreground
+* android:foregroundGravity
+
+#### Usage
 ```xml
 <de.wackernagel.android.sidekick.widgets.ForegroundRelativeLayout 
     android:layout_width="match_parent"
@@ -5,9 +13,16 @@
     android:foreground="?attr/selectableItemBackground"
     android:foregroundGravity="fill">
     ...
-</ de.wackernagel.android.sidekick.widgets.ForegroundRelativeLayout>
+</de.wackernagel.android.sidekick.widgets.ForegroundRelativeLayout>
 ```
 
+## CircularRevealView
+A custom implementation for a circulare reveal animation on all android versions.
+
+#### Attributes
+* android:color
+
+#### Usage
 ```xml
 <de.wackernagel.android.sidekick.widgets.CircularRevealView
     android:id="@+id/circularRevealView"
