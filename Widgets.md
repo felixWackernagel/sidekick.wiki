@@ -34,3 +34,18 @@ A custom implementation for a circulare reveal animation on all android versions
 final CircularRevealView circularRevealView = (CircularRevealView) findViewById( R.id.circularRevealView );
 circularRevealView.enterReveal( new int[]{ centerWidth, centerHeight } );
 ```
+
+## TypefaceTextView
+A backport version of TextView which support the Roboto font.
+The default font is roboto regular.
+
+#### Attributes
+* app:typeface
+
+#### Usage
+```xml
+<de.wackernagel.android.sidekick.widgets.TypefaceTextView
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    app:typeface="roboto_black"/>
+```
