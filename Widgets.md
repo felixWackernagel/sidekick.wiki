@@ -40,7 +40,7 @@ A backport version of TextView which support the Roboto font.
 The default font is roboto regular.
 
 #### Attributes
-* app:typeface
+* app:typeface (roboto_black, roboto_bold, roboto_italic, roboto_light, roboto_medium, roboto_regular, roboto_thin)
 
 #### Usage
 ```xml
