@@ -20,7 +20,8 @@ Draw a drawable above the layout as foreground.
 A custom implementation for a circulare reveal animation on all android versions.
 
 #### Attributes
-* android:color
+* app:backgroundColor [color]
+* app:state [unrevealed, revealed]
 
 #### Usage
 ```xml
@@ -28,7 +29,8 @@ A custom implementation for a circulare reveal animation on all android versions
     android:id="@+id/circularRevealView"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:color="@android:color/white"/>
+    app:backgroundColor="@color/red"/
+    app:state="unrevealed">
 ```
 ```java
 final CircularRevealView circularRevealView = (CircularRevealView) findViewById( R.id.circularRevealView );
@@ -40,7 +42,7 @@ A backport version of TextView which support the Roboto font.
 The default font is roboto regular.
 
 #### Attributes
-* app:typeface (roboto_black, roboto_bold, roboto_italic, roboto_light, roboto_medium, roboto_regular, roboto_thin)
+* app:typeface [roboto_black, roboto_bold, roboto_italic, roboto_light, roboto_medium, roboto_regular, roboto_thin]
 
 #### Usage
 ```xml
