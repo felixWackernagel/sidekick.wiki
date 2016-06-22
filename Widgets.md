@@ -71,3 +71,26 @@ If no ratio defined then this view behaves like a normal ImageView.
     app:aspect="width"/>
 ```
 The above example draws the image over the full width and keeps an ratio of 16:9 based on the width of the image.
+
+## IndicatorView
+Use the IndicatorView to show a number of unselected drawables and one or less selected drawable. You can animate the state change which use a crossfade animation + a scale animation if the width or height is different. The indicators always centered vertical and horizontal.
+
+#### Attributes
+* app:count [number of indicators]
+* app:selectedIndex [current selected one]
+* app:paddingBetween [additional padding between each indicator]
+* app:selectedDrawable [drawable for select state]
+* app:unselectedDrawable [drawable for unselected state]
+
+#### Usage
+```xml
+<de.wackernagel.android.sidekick.widgets.IndicatorView
+        android:id="@+id/indicator"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:count="5"
+        app:selectedIndex="2"
+        app:paddingBetween="4dp"
+        app:selectedDrawable="@drawable/circle_selected"
+        app:unselectedDrawable="@drawable/circle"/>
+```
