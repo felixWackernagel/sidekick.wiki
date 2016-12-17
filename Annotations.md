@@ -1,5 +1,12 @@
 Sidekick support annotations to generate SQL schema, pojo (plain old java objects) and contract (collection of table and column constants) based on a definition class. The goal of this feature is to speed up the development and combine the generated classes with the ContentProviderProcessor framework.
 
+## Supported Annotations
+- Contract
+- Default
+- NotNull
+- Unique
+- ForeignKey
+
 ## Add dependencies
 build.gradle (Project):
 ```
