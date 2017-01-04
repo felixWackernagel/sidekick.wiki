@@ -41,7 +41,7 @@ dependencies {
 <td>TEXT</td>
 </tr>
 <tr>
-<td>Boolean<br>(TRUE=1, FALSE=0)</td>
+<td>Boolean<br>1 (true) 0 (false)</td>
 <td rowspan="4">INTEGER</td>
 </tr>
 <tr>
