@@ -30,3 +30,15 @@ dependencies {
     apt 'de.wackernagel.android:sidekick-processor:0.2.0'
 }
 ```
+## Type Mappings
+|ContentValues|SQLite|
+|String|TEXT|
+|Boolean|INTEGER|
+|Short|INTEGER|
+|Integer|INTEGER|
+|Long|INTEGER|
+|Float|REAL|
+|Double|REAL|
+|Byte|BLOB|
+|byte[]|BLOB|
+|Null|NULL|
