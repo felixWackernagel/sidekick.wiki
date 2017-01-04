@@ -31,14 +31,44 @@ dependencies {
 }
 ```
 ## Type Mappings
-|ContentValues|SQLite|
-|String|TEXT|
-|Boolean|INTEGER|
-|Short|INTEGER|
-|Integer|INTEGER|
-|Long|INTEGER|
-|Float|REAL|
-|Double|REAL|
-|Byte|BLOB|
-|byte[]|BLOB|
-|Null|NULL|
+<table>
+<tr>
+<th>ContentValues</th>
+<th>SQLite</th>
+</tr>
+<tr>
+<td>String</td>
+<td>TEXT</td>
+</tr>
+<tr>
+<td>Boolean<br>(TRUE=1, FALSE=0)</td>
+<td rowspan="4">INTEGER</td>
+</tr>
+<tr>
+<td>Integer</td>
+</tr>
+<tr>
+<td>Short</td>
+</tr>
+<tr>
+<td>Long</td>
+</tr>
+<tr>
+<td>Float</td>
+<td rowspan="2">REAL</td>
+</tr>
+<tr>
+<td>Double</td>
+</tr>
+<tr>
+<td>Byte</td>
+<td rowspan="2">BLOB</td>
+</tr>
+<tr>
+<td>byte[]</td>
+</tr>
+<tr>
+<td>null</td>
+<td>NULL</td>
+</tr>
+</table>
